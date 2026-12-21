@@ -17,6 +17,13 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
+# ── Ensure arduino-cli is on PATH ─────────────────────────────────────────────
+if ! command -v arduino-cli >/dev/null 2>&1; then
+  if [[ -x "/home/kanine/arduino-local/bin/arduino-cli" ]]; then
+    export PATH="${PATH}:/home/kanine/arduino-local/bin"
+  fi
+fi
+
 # ── Load .env ─────────────────────────────────────────────────────────────────
 ENV_FILE="${SCRIPT_DIR}/.env"
 if [[ -f "${ENV_FILE}" ]]; then

@@ -53,13 +53,10 @@ bash bash/deploy.sh <sketch_name> --no-sync --no-upload  # compile-only verifica
 bash bash/deploy.sh <sketch_name> --no-sync              # compile + upload
 bash bash/deploy.sh <sketch_name>                        # IDE sync + compile + upload
 bash bash/deploy.sh <sketch_name> --port <ip_or_tty>     # override upload target
+bash bash/check_all.sh [all|esp32|mega]                  # compile-verify all sketches
 ```
 
-In non-interactive shells (e.g., WSL2 / agent terminals), `arduino-cli` may not be on `PATH`. Prefix with:
-
-```bash
-PATH="$PATH:/home/kanine/arduino-local/bin" bash bash/deploy.sh <sketch_name> --no-sync --no-upload
-```
+`bash/deploy.sh` and `bash/check_all.sh` automatically add `/home/kanine/arduino-local/bin` to `PATH` when `arduino-cli` is not already on `PATH`.
 
 - Always compile-verify (`--no-sync --no-upload`) after editing any `.ino` or `.h` file.
 - Do **not** run a live hardware upload (OTA or USB) unless the user explicitly asks to flash/deploy.

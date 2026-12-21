@@ -15,6 +15,11 @@ A collection of self-contained Arduino sketches for **ESP32** and **Arduino Mega
 | [otablink](ESP32_dev/otablink/) | WiFi + OTA bringup — confirms connectivity with a 3 s LED hold then 1 Hz blink | ✅ |
 | [otabasic](ESP32_dev/otabasic/) | Minimal WiFi + OTA server — use to recover a board or as a base for new projects | ✅ |
 | [otacore](ESP32_dev/otacore/) | Reference sketch and source for `ota_core.h`, a reusable OTA module | ✅ |
+| [httpcore](ESP32_dev/httpcore/) | Reference sketch and source for `http_core.h`, a reusable HTTPS JSON POST module | ✅ |
+| [httpbasic](ESP32_dev/httpbasic/) | Basic HTTPS JSON POST sketch combining `ota_core.h` and `http_core.h` | ✅ |
+| [timeofflightbasic](ESP32_dev/timeofflightbasic/) | VL53L1X (Adafruit) sensor polling, batching, buzzer feedback, and webhook POST | ✅ |
+| [timeofflightwebhook2](ESP32_dev/timeofflightwebhook2/) | Standalone VL53L1X (Pololu) runtime with webhook test mode and speaker/LED feedback | ✅ |
+| [touch-sensor](ESP32_dev/touch-sensor/) | Capacitive touch sensor sketch with OTA support | ✅ |
 | [wifitester](ESP32_dev/wifitester/) | Connects to WiFi, syncs NTP, polls an HTTP/HTTPS endpoint on a timer | ❌ |
 | [sketch_mar20a](ESP32_dev/sketch_mar20a/) | Hello-world — prints to serial every second | ❌ |
 
@@ -22,7 +27,7 @@ A collection of self-contained Arduino sketches for **ESP32** and **Arduino Mega
 
 | Sketch | Description | Tested |
 |---|---|---|
-| [sonic-mm-display](Mega_2560/4digits/sonic-mm-display/) | HC-SR04 ultrasonic sensor → 4-digit 7-segment display, mm readout | — |
+| [sonic-mm-display](Mega_2560/4digits/sonic-mm-display/) | HC-SR04 ultrasonic sensor → 4-digit 7-segment display, mm readout | ✅ |
 | [sonic-mm-detect](Mega_2560/4digits/sonic-mm-detect/) | HC-SR04 detection with LED timeout | ✅ |
 | [sonic-mm-detect-light](Mega_2560/4digits/sonic-mm-detect-light/) | E18-D80NK IR sensor variant | wip |
 | [counter-00-99](Mega_2560/4digits/counter-00-99/) | Button-controlled 0–99 counter on 4-digit display | ✅ |
@@ -92,23 +97,32 @@ This scaffolds the folder, skeleton `.ino`, `secrets.h`, `ota_core.h` (if OTA), 
 ```
 arduino-projects/
   ESP32_dev/
-    otacore/            # ota_core.h source + reference sketch
-    otablink/           # OTA bringup + blink demo
-    otabasic/           # minimal OTA server / recovery sketch
-    wifitester/         # HTTP/HTTPS endpoint tester
-    sketch_mar20a/      # hello-world
+    otacore/              # ota_core.h source + reference sketch
+    httpcore/             # http_core.h source + reference sketch
+    otablink/             # OTA bringup + blink demo
+    otabasic/             # minimal OTA server / recovery sketch
+    httpbasic/            # basic HTTPS POST sketch
+    timeofflightbasic/    # VL53L1X (Adafruit) batching + webhook
+    timeofflightwebhook2/ # VL53L1X (Pololu) standalone webhook + speaker/LED
+    touch-sensor/         # capacitive touch sensor + OTA
+    wifitester/           # HTTP/HTTPS endpoint tester
+    sketch_mar20a/        # hello-world
   Mega_2560/
     4digits/
-      sonic-mm-display/ # HC-SR04 → 7-seg display
-      sonic-mm-detect/  # HC-SR04 detect + LED
-      counter-00-99/    # button counter
-      counter-0-9/      # single-digit counter
+      sonic-mm-display/       # HC-SR04 → 7-seg display
+      sonic-mm-detect/        # HC-SR04 detect + LED
+      sonic-mm-detect-light/  # E18-D80NK IR sensor variant (wip)
+      counter-00-99/          # button counter
+      counter-0-9/            # single-digit counter
   bash/
-    deploy.sh           # compile + upload (OTA or USB)
-    new_sketch.sh       # scaffold a new sketch
-    sync_to_ide.sh      # sync files to Arduino IDE directory
+    deploy.sh             # compile + upload (OTA or USB)
+    check_all.sh          # compile-verify all sketches
+    new_sketch.sh         # scaffold a new sketch
+    sync_to_ide.sh        # sync files to Arduino IDE directory
+    watch_tof_test_mode.sh # watch ToF webhook JSON logs + optional serial
   docs/
-    wiring-notation.md  # ATN-IO v3 wiring doc format spec
+    wiring-notation.md    # ATN-IO v3 wiring doc format spec
+    sketch-design-philosophy.md
 ```
 
 Each sketch is fully self-contained — no cross-folder dependencies.
@@ -124,14 +138,10 @@ bash bash/deploy.sh <sketch_name>              # sync + compile + upload
 bash bash/deploy.sh <sketch_name> --no-sync    # skip Arduino IDE sync
 bash bash/deploy.sh <sketch_name> --no-upload  # compile only
 bash bash/deploy.sh <sketch_name> --port <ip>  # override upload target
+bash bash/check_all.sh                         # compile-verify all sketches
 ```
 
-Copy `bash/.env.example` to `bash/.env` and set your network and port config before first use.
-
-> **WSL2 note:** Non-interactive shells (e.g. terminals launched from an editor) don't source `~/.bashrc`, so `arduino-cli` may not be on the PATH. If you see `arduino-cli: command not found`, prefix the command:
-> ```bash
-> PATH="$PATH:/home/kanine/arduino-local/bin" bash bash/deploy.sh <sketch_name> --no-sync
-> ```
+Copy `bash/.env.example` to `bash/.env` and set your network and port config before first use. `deploy.sh` and `check_all.sh` automatically add `/home/kanine/arduino-local/bin` to `PATH` when `arduino-cli` is not already on `PATH`.
 
 ---
 
@@ -167,7 +177,8 @@ arduino-cli core install esp32:esp32
 arduino-cli core install arduino:avr
 
 # Libraries
-arduino-cli lib install "Adafruit VL53L1X"
+arduino-cli lib install "VL53L1X"           # Pololu (used by timeofflightwebhook2)
+arduino-cli lib install "Adafruit VL53L1X"  # Adafruit (used by timeofflightbasic)
 ```
 
 ### Arduino IDE 2

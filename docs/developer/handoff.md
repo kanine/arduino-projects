@@ -38,26 +38,19 @@ Not implemented yet — revisit once the new `AGENTS.md` + skills workflow settl
 
 ---
 
-## Next Up: Project Code, Docs & Tooling Backlog
+## Completed in Phase 2 (Code, Docs & Tooling Cleanup)
 
-Items identified during the full repo review that have not been changed yet:
+- Updated `README.md` with all 5 newer ESP32 sketches (`httpcore`, `httpbasic`, `timeofflightbasic`, `timeofflightwebhook2`, `touch-sensor`), Pololu + Adafruit `VL53L1X` library instructions, and `sonic-mm-display` tested status.
+- Reconciled `http_core.h` drift by backporting `httpLastBody` into `ESP32_dev/httpcore/http_core.h` and `ESP32_dev/httpbasic/http_core.h`.
+- Added missing ATN-IO v3 `docs/wiring.md` files for `otacore`, `sketch_mar20a`, `wifitester`, and `counter-0-9`; standardized Mega wiring filenames to `docs/wiring.md` and renamed `counter-00-99/docs/readme.me` to `README.md`.
+- Updated `bash/deploy.sh` to auto-add `/home/kanine/arduino-local/bin` to `PATH`.
+- Updated `bash/watch_tof_test_mode.sh` to read `TOF_LOGS_DIR` and `ESP32_FQBN` from `bash/.env` (documented in `bash/.env.example`).
+- Added `bash/check_all.sh` to compile-verify all ESP32 and Mega 2560 sketches, and installed the `arduino:avr` core locally.
 
-1. **Documentation sync (`README.md`)**
-   - Add the 5 missing ESP32 sketches (`httpcore`, `httpbasic`, `timeofflightbasic`, `timeofflightwebhook2`, `touch-sensor`).
-   - Update VL53L1X library setup instructions from `Adafruit VL53L1X` to Pololu `VL53L1X` (matching `timeofflightwebhook2`).
-   - Mark `Mega_2560/4digits/sonic-mm-display` as tested (`✅` — `tested.ok` is present).
+---
 
-2. **Reconcile `http_core.h` header drift**
-   - `ESP32_dev/timeofflightbasic/http_core.h` and `ESP32_dev/timeofflightwebhook2/http_core.h` added `httpLastBody`.
-   - Backport `httpLastBody` into the canonical `ESP32_dev/httpcore/http_core.h` (and `httpbasic/http_core.h`) so all copies match.
+## Remaining Open Items
 
-3. **Wiring doc & filename cleanup**
-   - Add missing `docs/wiring.md` for `ESP32_dev/otacore`, `ESP32_dev/sketch_mar20a`, `ESP32_dev/wifitester`, and `Mega_2560/4digits/counter-0-9`.
-   - Standardize Mega wiring filenames (`wiring-sonic.md`, `wiring-sonic-light.md` → `docs/wiring.md`) and rename `Mega_2560/4digits/counter-00-99/docs/readme.me` → `README.md`.
-
-4. **CLI & script improvements**
-   - `bash/deploy.sh`: auto-append `/home/kanine/arduino-local/bin` to `PATH` when `arduino-cli` isn't found (matching `bash/watch_tof_test_mode.sh`).
-   - `bash/watch_tof_test_mode.sh`: read `LOGS_DIR` default from `bash/.env` instead of hardcoding `/home/kanine/ourSites/processcontrol/logs/json`.
-   - Install `arduino:avr` core via `arduino-cli core install arduino:avr` so Mega 2560 sketches can compile via CLI.
-   - Add a `bash/check_all.sh` (and optionally a GitHub Actions workflow) to compile-verify all sketches.
-   - Decide whether `UnoQ/` support should be wired into `bash/deploy.sh` and `bash/new_sketch.sh` or deferred until the first Uno Q sketch is created.
+1. **Lifecycle Hooks (`.agents/hooks.json`)** — see deferred section above.
+2. **Uno Q (`UnoQ/`) support** — decide whether to wire `UnoQ/` (`arduino:zephyr`) into `bash/deploy.sh` and `bash/new_sketch.sh` once the first Uno Q sketch is created.
+3. **GitHub Actions CI (optional)** — run `bash/check_all.sh` on push/PR if remote CI verification is desired.

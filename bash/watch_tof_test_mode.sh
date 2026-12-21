@@ -4,10 +4,17 @@
 
 set -euo pipefail
 
-LOGS_DIR="/home/kanine/ourSites/processcontrol/logs/json"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ENV_FILE="${SCRIPT_DIR}/.env"
+if [[ -f "${ENV_FILE}" ]]; then
+  # shellcheck source=/dev/null
+  source "${ENV_FILE}"
+fi
+
+LOGS_DIR="${TOF_LOGS_DIR:-/home/kanine/ourSites/processcontrol/logs/json}"
 SERIAL_PORT=""
 BAUD="115200"
-FQBN="esp32:esp32:esp32"
+FQBN="${ESP32_FQBN:-esp32:esp32:esp32}"
 POLL_SECS="1"
 
 usage() {
