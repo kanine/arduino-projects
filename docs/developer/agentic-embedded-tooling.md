@@ -79,11 +79,11 @@ From an elevated Windows PowerShell:
 winget install --exact dorssel.usbipd-win
 # Open a new elevated PowerShell, then:
 usbipd list
-usbipd bind --busid <BUSID>        # one-time per USB device (use --force if busy)
+usbipd bind --busid <BUSID>        # one-time per USB device
 usbipd attach --wsl --busid <BUSID>
 ```
 
-> **Note:** Close Arduino IDE 2 (or any Windows serial terminal) before `usbipd attach`, otherwise Windows holds the COM port and `attach` fails with `Device busy`.
+> **Note:** Close Arduino IDE 2 (or any Windows serial terminal) before `usbipd attach`, otherwise Windows holds the COM port and `attach` fails with `Device busy`. Avoid `usbipd bind --force` as a workaround: it keeps the board unavailable to Windows even when it is not attached to WSL. If you have already used it, run `usbipd unbind --busid <BUSID>` to give the board back to Windows, then `bind` again without `--force`.
 
 In WSL2, grant your user permission to open `/dev/ttyUSB0` without `sudo`:
 
