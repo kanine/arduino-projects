@@ -69,10 +69,15 @@ Not implemented yet — revisit once the new `AGENTS.md` + skills workflow settl
 
 ---
 
-## Remaining Open Items
+## Next Session Focus
 
-1. **Modern Tooling Setup & Dev Environment Cookbook (deferred to future sessions):**
+1. **Arduino Uno Q (`UnoQ/`) Bringup, Update & Sketch Testing (Priority):**
+   - Attach the Uno Q board, update its board firmware / `arduino:zephyr` core (and Arduino App Lab if needed).
+   - Get its sketches compiled, uploaded, and tested working again, register the board in `docs/register.md`, and decide whether to wire `UnoQ/` (`arduino:zephyr`) into `bash/deploy.sh`, `bash/check_all.sh`, and `bash/new_sketch.sh`.
+
+## Deferred / Future Sessions
+
+2. **Modern Tooling Setup & Dev Environment Cookbook:**
    - Evaluate/install `mcp-arduino-server` and `wokwi-cli` (and write a reusable setup cookbook for other dev environments — see `docs/developer/agentic-embedded-tooling.md`).
-2. **Lifecycle Hooks (`.agents/hooks.json`)** — see deferred section above.
-3. **Uno Q (`UnoQ/`) support** — decide whether to wire `UnoQ/` (`arduino:zephyr`) into `bash/deploy.sh` and `bash/new_sketch.sh` once an Uno Q is attached and the first sketch is created.
+3. **Lifecycle Hooks (`.agents/hooks.json`)** — see deferred section above.
 4. **GitHub Actions CI (optional)** — run `bash/check_all.sh` on push/PR if remote CI verification is desired.
