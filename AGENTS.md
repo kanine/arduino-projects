@@ -31,7 +31,7 @@ arduino-projects/
       sonic-mm-detect/        # tested.ok
       sonic-mm-detect-light/  # wip.notok
   bash/                       # CLI deploy, scaffold, IDE sync, and log-watch scripts
-  docs/                       # Wiring spec, design philosophy, PRDs, sensor/sound refs, journals
+  docs/                       # Wiring spec, device register (register.md), design philosophy, PRDs, journals
 ```
 
 Status markers inside sketch folders: `tested.ok` = verified on hardware; `wip.notok` = work in progress, may not function.
