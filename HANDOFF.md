@@ -59,9 +59,20 @@ Not implemented yet — revisit once the new `AGENTS.md` + skills workflow settl
 
 ---
 
+## Completed in Phase 4 (2026-12-26 — WSL2 USB HIL, `otablink` & ToF End-to-End Verification)
+
+- Installed `usbipd-win` on Windows and attached the ESP32-WROOM (`Silicon Labs CP210x`, `COM7`) into WSL2 as `/dev/ttyUSB0`; added `kanine` to `dialout` for non-root serial access.
+- Verified full closed-loop **USB flash → `pyserial` serial boot log → wireless OTA flash** on `otablink`, fixed the stale header comment in `ESP32_dev/otablink/otablink.ino`, and completed `ESP32_dev/otablink/docs/wiring.md` in ATN-IO v3 format.
+- Cleared `ESP32_OTA_PORT=` in local `bash/.env` so `bash/deploy.sh` uses clean mDNS auto-discovery without stale DHCP IP warnings.
+- Flashed `timeofflightwebhook2` back onto the ESP32-WROOM via OTA auto-discovery and confirmed end-to-end telemetry: serial boot + NTP sync + VL53L1X init, backend JSON batch logs (`/home/kanine/ourSites/processcontrol/logs/json/extruder-*.json`, `success: True`, 50 readings), and live frontend rendering at `https://wsl-home.99821895.xyz/processcontrol/extrudermonitor`.
+- Updated `docs/developer/agentic-embedded-tooling.md` with verified WSL2 `usbipd-win` + `dialout` + `pyserial` findings (`Device busy` when Arduino IDE 2 holds `COMx`, `arduino-cli monitor` ignoring `SIGTERM` in non-interactive shells, and `cp210x` DTR/RTS reset on port open).
+
+---
+
 ## Remaining Open Items
 
-1. **Next Session — Modern Tooling Setup & Dev Environment Cookbook:** Install/configure modern embedded agentic tooling (e.g., `usbipd-win`, `mcp-arduino-server`, `wokwi-cli`) and write a reusable setup cookbook for setting up other dev environments (see `docs/developer/agentic-embedded-tooling.md`).
+1. **Modern Tooling Setup & Dev Environment Cookbook (deferred to future sessions):**
+   - Evaluate/install `mcp-arduino-server` and `wokwi-cli` (and write a reusable setup cookbook for other dev environments — see `docs/developer/agentic-embedded-tooling.md`).
 2. **Lifecycle Hooks (`.agents/hooks.json`)** — see deferred section above.
-3. **Uno Q (`UnoQ/`) support** — decide whether to wire `UnoQ/` (`arduino:zephyr`) into `bash/deploy.sh` and `bash/new_sketch.sh` once the first Uno Q sketch is created.
+3. **Uno Q (`UnoQ/`) support** — decide whether to wire `UnoQ/` (`arduino:zephyr`) into `bash/deploy.sh` and `bash/new_sketch.sh` once an Uno Q is attached and the first sketch is created.
 4. **GitHub Actions CI (optional)** — run `bash/check_all.sh` on push/PR if remote CI verification is desired.

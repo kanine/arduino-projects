@@ -1,6 +1,6 @@
 // otablink – ESP32
-// Connects to WiFi and starts OTA. Blinks the onboard LED three times fast
-// once WiFi and OTA are confirmed ready.
+// Connects to WiFi and starts OTA. Holds the onboard LED solid for 3 seconds
+// once WiFi and OTA are confirmed ready, then toggles it every 1 second.
 //
 // Configuration lives in secrets.h (copy from secrets.h.example).
 

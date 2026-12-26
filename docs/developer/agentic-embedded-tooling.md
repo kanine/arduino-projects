@@ -76,13 +76,26 @@ On **Windows + WSL2**, USB-to-serial devices (`COMx`) attach to Windows by defau
 From an elevated Windows PowerShell:
 
 ```powershell
+winget install --exact dorssel.usbipd-win
+# Open a new elevated PowerShell, then:
 usbipd list
-usbipd bind --busid <BUSID>        # one-time per USB device
+usbipd bind --busid <BUSID>        # one-time per USB device (use --force if busy)
 usbipd attach --wsl --busid <BUSID>
 ```
 
+> **Note:** Close Arduino IDE 2 (or any Windows serial terminal) before `usbipd attach`, otherwise Windows holds the COM port and `attach` fails with `Device busy`.
+
+In WSL2, grant your user permission to open `/dev/ttyUSB0` without `sudo`:
+
+```bash
+sudo usermod -aG dialout "$USER"
+# For the current session (before restarting WSL2):
+sudo chmod a+rw /dev/ttyUSB0
+```
+
 Once attached, the board appears as `/dev/ttyUSB0` (or `/dev/ttyACM0`) inside WSL2, allowing:
-- Direct `arduino-cli monitor -p /dev/ttyUSB0 -c baudrate=115200` from WSL2 or an agent.
+- Interactive monitoring via `arduino-cli monitor -p /dev/ttyUSB0 -c baudrate=115200`.
+- Non-blocking timed serial capture from scripts/agents via Python `pyserial` (note: `arduino-cli monitor` ignores `SIGTERM` in non-interactive shells, so `pyserial` is preferred for automated boot-log capture; opening `/dev/ttyUSB0` via `cp210x` also toggles DTR/RTS and resets the ESP32, which is useful for capturing clean boot logs).
 - Direct USB flashing via `bash bash/deploy.sh <sketch> --no-sync --port /dev/ttyUSB0`.
 - Closed-loop HIL debugging (flash → read serial boot/runtime output → verify webhook logs in `/home/kanine/ourSites/processcontrol/logs/json/`).
 
