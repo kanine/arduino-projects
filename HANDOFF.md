@@ -61,7 +61,7 @@ Not implemented yet — revisit once the new `AGENTS.md` + skills workflow settl
 
 ## Remaining Open Items
 
-1. **Lifecycle Hooks (`.agents/hooks.json`)** — see deferred section above.
-2. **WSL2 USB Serial Passthrough (`usbipd-win`) & Optional Simulation (`wokwi-cli`)** — see `docs/developer/agentic-embedded-tooling.md`.
+1. **Next Session — Modern Tooling Setup & Dev Environment Cookbook:** Install/configure modern embedded agentic tooling (e.g., `usbipd-win`, `mcp-arduino-server`, `wokwi-cli`) and write a reusable setup cookbook for setting up other dev environments (see `docs/developer/agentic-embedded-tooling.md`).
+2. **Lifecycle Hooks (`.agents/hooks.json`)** — see deferred section above.
 3. **Uno Q (`UnoQ/`) support** — decide whether to wire `UnoQ/` (`arduino:zephyr`) into `bash/deploy.sh` and `bash/new_sketch.sh` once the first Uno Q sketch is created.
 4. **GitHub Actions CI (optional)** — run `bash/check_all.sh` on push/PR if remote CI verification is desired.

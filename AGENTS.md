@@ -93,5 +93,5 @@ bash bash/new_sketch.sh --name <name> --board mega --category <cat>
 
 ## Skills
 
-- Repo-specific Arduino skills live in `.agents/skills/` (`verify-sketch`, `new-sketch`, `wiring-doc`).
-- Shared git/workflow skills (e.g., `pushit`, `journalit`) are maintained outside this repo in `~/projects/core-skills`.
+- Repo-specific Arduino skills live in `.agents/skills/` (`verify-sketch`, `new-sketch`, `wiring-doc`), with `.claude/skills -> ../.agents/skills` symlinked for Claude Code discovery.
+- Shared git/workflow skills and prompts (e.g., `prompts` / `$prompts journalit`) are maintained outside this repo in `~/projects/core-skills`.
