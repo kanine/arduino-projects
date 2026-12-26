@@ -49,8 +49,19 @@ Not implemented yet — revisit once the new `AGENTS.md` + skills workflow settl
 
 ---
 
+## Completed in Phase 3 (2026-12-26 — OTA, TLS Resilience & Workflow Docs)
+
+- Moved handoff doc from `docs/developer/handoff.md` to root `HANDOFF.md`.
+- Hardened `bash/deploy.sh` for ESP32 OTA: added `--discovery-timeout 10s` (`ESP32_OTA_DISCOVERY_TIMEOUT`), automatic mDNS fallback (`arduino-cli board list` → `esp32-ota.local`) when `ESP32_OTA_PORT` is unset/stale after DHCP changes, and automatic `serial` protocol selection when `--port /dev/...` or `COMx` is passed; updated `bash/.env.example`.
+- Fixed `timeofflightwebhook2` TLS failure after Caddy ACME renewed with ZeroSSL: bundled `ISRG Root X1` + `USERTrust ECC/RSA` roots in `secrets.h` (verified live HTTP 202 webhook delivery), fixed the triple-flash off-by-one (`ledFlashesRemaining = 3`) in `timeofflightwebhook2.ino`, and documented multi-root CA pinning in `secrets.h.example` and `ESP32_dev/httpcore/http_core.h`.
+- Updated `README.md` with the Windows + WSL2 tooling split (Arduino IDE 2 vs `arduino-cli` / `deploy.sh` vs `usbipd-win` vs Uno Q App Lab) and HTTPS multi-CA pinning notes.
+- Captured MCP / agentic embedded tooling research (`mcp-arduino-server`, `platformio-mcp`, `wokwi-cli mcp`, `usbipd-win` HIL, device-side ESP32 MCP) in `docs/developer/agentic-embedded-tooling.md`.
+
+---
+
 ## Remaining Open Items
 
 1. **Lifecycle Hooks (`.agents/hooks.json`)** — see deferred section above.
-2. **Uno Q (`UnoQ/`) support** — decide whether to wire `UnoQ/` (`arduino:zephyr`) into `bash/deploy.sh` and `bash/new_sketch.sh` once the first Uno Q sketch is created.
-3. **GitHub Actions CI (optional)** — run `bash/check_all.sh` on push/PR if remote CI verification is desired.
+2. **WSL2 USB Serial Passthrough (`usbipd-win`) & Optional Simulation (`wokwi-cli`)** — see `docs/developer/agentic-embedded-tooling.md`.
+3. **Uno Q (`UnoQ/`) support** — decide whether to wire `UnoQ/` (`arduino:zephyr`) into `bash/deploy.sh` and `bash/new_sketch.sh` once the first Uno Q sketch is created.
+4. **GitHub Actions CI (optional)** — run `bash/check_all.sh` on push/PR if remote CI verification is desired.

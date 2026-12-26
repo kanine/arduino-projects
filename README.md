@@ -35,16 +35,31 @@ A collection of self-contained Arduino sketches for **ESP32** and **Arduino Mega
 
 ---
 
+## Tooling Overview (Windows + WSL2)
+
+Because this repo is developed on **Windows with WSL2 (Ubuntu)**, USB serial devices attach to Windows (`COMx`) while the CLI scripts run in WSL2:
+
+| Tool | Runs on | Use it for |
+|---|---|---|
+| **Arduino IDE 2** | Windows | First-time USB bringup, reading USB Serial Monitor (`COMx`), and USB flashing without WSL passthrough |
+| **`arduino-cli` / `bash/deploy.sh`** | WSL2 | Compiling, `check_all.sh` verification, and wireless **ESP32 OTA** uploads (auto-discovers mDNS with `--discovery-timeout 10s`) |
+| **`usbipd-win`** _(optional)_ | Windows → WSL2 | Attaching a USB board into WSL2 as `/dev/ttyUSB0` so `arduino-cli` or an AI agent can read serial / flash over USB directly |
+| **Arduino App Lab** | Windows | **Arduino Uno Q only** — not used for ESP32 WROOM or Mega 2560 sketches |
+
+> **Keeping cores in sync:** Arduino IDE 2 manages its own Windows Boards Manager separately from WSL2 `arduino-cli`. When IDE 2 prompts for board updates, it's safe to update `esp32` and `Arduino AVR Boards` to stay aligned with `arduino-cli core list`.
+
+---
+
 ## OTA Firmware Updates (ESP32)
 
 All ESP32 sketches that include `ota_core.h` support wireless firmware uploads via **ArduinoOTA**. No USB cable needed after the first flash.
 
 ### First flash (USB)
 
-> **New to Arduino or connecting a board for the first time?** [Arduino IDE 2](https://www.arduino.cc/en/software) is the best starting point. It handles driver installation, board detection, and port selection through a GUI — much friendlier than the CLI for initial hardware bringup or if you're new to microcontroller programming.
+Use **Arduino IDE 2** on Windows (select **ESP32 Dev Module** and its `COMx` port), or attach the USB device to WSL2 with `usbipd-win` and run:
 
 ```bash
-arduino-cli upload --fqbn esp32:esp32:esp32 -p /dev/ttyUSB0 ESP32_dev/otablink
+bash bash/deploy.sh otablink --no-sync --port /dev/ttyUSB0
 ```
 
 ### All subsequent uploads (OTA over WiFi)
@@ -53,11 +68,15 @@ arduino-cli upload --fqbn esp32:esp32:esp32 -p /dev/ttyUSB0 ESP32_dev/otablink
 bash bash/deploy.sh otablink
 ```
 
-The deploy script auto-discovers the board on the network, compiles, and uploads — one command from anywhere in the repo.
+`deploy.sh` compiles and uploads over the network using `--discovery-timeout 10s`. If `ESP32_OTA_PORT` in `bash/.env` is unset or stale after a DHCP IP change, it automatically falls back to `arduino-cli board list` / `esp32-ota.local` mDNS discovery.
 
 ### How it works
 
 When the board boots it connects to WiFi and calls `ArduinoOTA.begin()`. The Arduino IDE and `arduino-cli` detect it via mDNS and can push a new binary wirelessly. If WiFi drops, the sketch reconnects automatically and re-registers for OTA.
+
+### HTTPS / TLS Root CA Pinning
+
+Sketches that define `HTTP_CA_CERT` in `secrets.h` pass it to `WiFiClientSecure::setCACert()`, which accepts **multiple concatenated PEM root certificates**. If your reverse proxy (such as Caddy) rotates between Let's Encrypt and ZeroSSL, bundle both `ISRG Root X1` and `USERTrust ECC/RSA` roots so certificate renewals don't cause transport-layer POST failures.
 
 ---
 
@@ -183,7 +202,12 @@ arduino-cli lib install "Adafruit VL53L1X"  # Adafruit (used by timeofflightbasi
 
 ### Arduino IDE 2
 
-Open any `.ino` file directly. Use `bash/sync_to_ide.sh <sketch_name>` to push files from this repo to your IDE sketchbook directory first.
+Open any `.ino` file directly on Windows (for USB Serial Monitor at `115200` baud on ESP32 / `19200` baud on Mega, or USB flashing). Use `bash/sync_to_ide.sh <sketch_name>` to push files from this repo to your IDE sketchbook directory first.
+
+### Optional: WSL2 USB Passthrough & Headless Simulation
+
+- **USB serial inside WSL2 (`usbipd-win`):** From an elevated Windows PowerShell, run `usbipd list` and `usbipd attach --wsl --busid <BUSID>` to expose the board as `/dev/ttyUSB0` in WSL2 for direct `arduino-cli monitor` or USB uploads.
+- **Headless simulation (`wokwi-cli`):** Useful for automated testing of sketch state machines (LED patterns, batching, 7-segment logic) without connecting physical hardware.
 
 ---
 

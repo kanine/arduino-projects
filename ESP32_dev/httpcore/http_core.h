@@ -9,7 +9,9 @@
 // Optional defines:
 //   #define HTTP_LED_PIN    2                    // GPIO to blink 3× on failure
 //   #define HTTP_TIMEOUT_MS 5000                 // request timeout ms (default: 5000)
-//   #define HTTP_CA_CERT    "-----BEGIN CERT..."  // root CA for TLS verification;
+//   #define HTTP_CA_CERT    "-----BEGIN CERT..."  // root CA PEM bundle for TLS verification
+//                                                //   (supports multiple concatenated roots, e.g.
+//                                                //   ISRG Root X1 + USERTrust for Caddy ACME);
 //                                                //   omit to skip verification
 //
 // Requires WiFi to be already connected (pair with ota_core.h).

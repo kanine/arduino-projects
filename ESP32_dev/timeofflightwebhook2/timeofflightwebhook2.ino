@@ -193,7 +193,7 @@ static void triggerSuccessFlash() {
 static void triggerFailureFlash() {
   ledMode = LED_MODE_TRIPLE_FLASH;
   speakerEnabledForCurrentMode = true;
-  ledFlashesRemaining = 2;
+  ledFlashesRemaining = 3;
   setLedHardware(true);
   setSpeakerHardware(true);
   ledDeadline = millis() + LED_FLASH_MS;
