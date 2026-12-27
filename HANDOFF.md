@@ -77,18 +77,13 @@ Not implemented yet — revisit once the new `AGENTS.md` + skills workflow settl
 - Modernized `arduinoq-projects` agent configuration to match this repo: consolidated `CLAUDE.md`, `GEMINI.md`, and `.github/copilot-instructions.md` into a single root `AGENTS.md`, and symlinked `.claude/skills -> ../.agents/skills`.
 - Completed Arduino App Lab (`0.13.0`) + `uno1` board update (`arduino-app-cli` `0.15.0`, `arduino-cli` `1.6.0`, `arduino:zephyr` `0.90.0`, fresh `0.14.1` App Bricks Docker images; 2.0 GB free on `/`).
 - Registered `uno1` (`14:b5:cd:11:72:b3`, `192.168.1.241`, `KPASUSWIFI`) in `docs/register.md` and verified full end-to-end operation with `copy-of-blink-led-with-ui` (SSH `arduino-app-cli` compile + OpenOCD SWD flash + Docker container + live browser UI LED toggle at `http://192.168.1.241:7000`).
+- Brought up `arduinoq-projects/timeofflightwebhook2` end-to-end on `uno1`: cleaned up `sketch/sketch.yaml` for `arduino:zephyr >0.54.1` (dropped legacy `Arduino_RouterBridge` / `Arduino_RPClite (0.2.0)` pins so it compiles cleanly against bundled `Arduino_RouterBridge@0.4.4` + `Arduino_RPClite@0.4.0` + `VL53L1X@1.3.1`), synced via `sync_to_uno1.sh`, restarted on `uno1`, and verified live VL53L1X `Wire1` Qwiic ranging (`~81–82 mm`, `range_status: 0`) + HTTPS batch POSTs (`201 ok`, 50 readings / ~10s) landing in `/home/kanine/ourSites/processcontrol/logs/json/request-*.json`.
 
 ---
 
 ## Next Session Focus
 
-1. **Arduino Uno Q (`uno1`) Time-of-Flight Sensor App (`../uno1/arduinoq-projects/timeofflightwebhook2`) (Priority):**
-   - Get the Uno Q VL53L1X Time-of-Flight sensor sketch + Python Bridge app working on the updated `arduino:zephyr@0.90.0` stack (checking the `Arduino_RouterBridge` >0.54.1 platform migration, I2C `Wire1` Qwiic/header wiring, webhook delivery, and LED feedback).
-   - Sync, restart, and verify end-to-end on `uno1`, then commit any updates in `arduinoq-projects` and update `docs/register.md`.
-
-## Deferred / Future Sessions
-
-2. **Modern Tooling Setup & Dev Environment Cookbook:**
+1. **Modern Tooling Setup & Dev Environment Cookbook:**
    - Evaluate/install `mcp-arduino-server` and `wokwi-cli` (and write a reusable setup cookbook for other dev environments — see `docs/developer/agentic-embedded-tooling.md`).
-3. **Lifecycle Hooks (`.agents/hooks.json`)** — see deferred section above.
-4. **GitHub Actions CI (optional)** — run `bash/check_all.sh` on push/PR if remote CI verification is desired.
+2. **Lifecycle Hooks (`.agents/hooks.json`)** — see deferred section above.
+3. **GitHub Actions CI (optional)** — run `bash/check_all.sh` on push/PR if remote CI verification is desired.
