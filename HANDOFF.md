@@ -81,9 +81,25 @@ Not implemented yet — revisit once the new `AGENTS.md` + skills workflow settl
 
 ---
 
+## Completed in Phase 6 (2026-12-27 — `filamentmonitor` Parity, Interactive Settings UX & Multi-ToF Box Dimensioner)
+
+- Added a normalized `sensor_config` change guard in `arduinoq-projects/timeofflightwebhook2/python/main.py` (`c184e07`) so `uno1` no longer restarts VL53L1X continuous ranging on identical server config echoes.
+- Upgraded `processcontrol` `filamentmonitor` to full `extrudermonitor` parity (`6b3b2b7`): migration `007_tof_batch_summary.sql`, `median()` + OLS linear regression + stall detection + `predicted_empty_at`, rotating `logs/json/tof-*.json` logs, Capture Window (s) UX, and a shared split-pane interactive Settings visualizer (`public/js/settings-visualizer.js`) with dynamic focus highlighting across Spool, Timing, and 16×16 SPAD ROI views.
+- Built and verified the multi-sensor **Box Dimensioner** web app at `https://wsl-home.99821895.xyz/processcontrol/boxmeasure` (`6b3b2b7`, `a2c97d6`):
+  - Unified `POST /api/box/ingest` endpoint (zero firmware schema changes; `range_status == 0` median + IQR stability), migrations `008_box_measure_tables.sql` & `009_box_calibrations.sql`.
+  - Live top-down CAD blueprint SVG, `partial` / Axis Missed alignment alert banner, 1-click **Zero / Tare (L-Wall)**, capture log + CSV export, and 4-step **Guided 3-Box OLS Calibration (Small → Medium → Large)** wizard with per-axis scatter plots and residuals.
+  - Pointed both `esp32-ota` (`192.168.1.41`, Axis X / Width) and `uno1-tof` (`192.168.1.241`, Axis Y / Depth) to `/api/box/ingest` and verified live bench accuracy off an empty L-wall tare: Corn Flakes (`320 × 220 mm`) measured `322.0 × 217.5 mm` (`+2.0 / -2.5 mm`).
+- Ordered a `TOF400C-VL53L1X` test module for **Axis Z (Height)** on a spare ESP32 and installed the **CAD and Simulation** plugin for designing parametric 3D-printable mounts/enclosures.
+
+---
+
 ## Next Session Focus
 
-1. **Modern Tooling Setup & Dev Environment Cookbook:**
+1. **Box Dimensioner — 3D-Printed Metrology Rig & Axis Z (`TOF400C`) Integration (Priority):**
+   - Use the **CAD and Simulation** plugin to design parametric 3D-printable housings and rigid mounts for the final Box Dimensioner rig (90° L-corner datum backstop, indexed Adafruit `#3967` / `TOF400C` sensor mounts at ~25–30 mm beam height, ESP32 enclosures, and overhead Z-axis arm) and export STLs for 3D printing.
+   - Once the `TOF400C-VL53L1X` arrives, wire it to a spare ESP32 (`VIN/GND/GPIO21/GPIO22`), flash `ESP32_dev/timeofflightwebhook2` with a unique `OTA_HOSTNAME` (e.g. `esp32-z`), assign it to **Axis Z** in `/boxmeasure`, and verify full 3D `W × D × H` + volume + 3-Box OLS calibration.
+   - *(Small tooling follow-up)* Fix `bash/deploy.sh` OTA auto-discovery so `esp32-ota.local` is resolved before `arduino-cli board list` (preventing `uno1` from being picked as the first network port).
+2. **Modern Tooling Setup & Dev Environment Cookbook:**
    - Evaluate/install `mcp-arduino-server` and `wokwi-cli` (and write a reusable setup cookbook for other dev environments — see `docs/developer/agentic-embedded-tooling.md`).
-2. **Lifecycle Hooks (`.agents/hooks.json`)** — see deferred section above.
-3. **GitHub Actions CI (optional)** — run `bash/check_all.sh` on push/PR if remote CI verification is desired.
+3. **Lifecycle Hooks (`.agents/hooks.json`)** — see deferred section above.
+4. **GitHub Actions CI (optional)** — run `bash/check_all.sh` on push/PR if remote CI verification is desired.
