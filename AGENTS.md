@@ -42,7 +42,7 @@ Determine the active board from the parent folder of the `.ino` file being edite
 
 - **`ESP32_dev/`**: ESP32 WROOM, **3.3V logic**, `esp32:esp32:esp32` core, **115200** serial baud. Do not assume AVR APIs are available. Respect input-only and boot-strapping pin constraints.
 - **`Mega_2560/`**: AVR ATmega2560, **5V logic**, `arduino:avr:mega` core, **19200** serial baud. Confirmed pin conventions in `4digits/` projects: shift register on D8/D9/D10, digit select D2–D5, sensor inputs D6/D7, onboard LED D13.
-- **`UnoQ/`** _(planned)_: Arduino Uno Q, `arduino:zephyr` core, MCU only, USB serial upload only (no OTA/WiFi).
+- **Arduino Uno Q (sibling repo):** Dual-processor Uno Q App Lab projects (`arduino:zephyr` MCU + Linux MPU Python/Web UI) live in the companion repository `../uno1/arduinoq-projects` (`https://github.com/kanine/arduinoq-projects`), not inside this repo.
 
 ## Building, Verifying, and Uploading
 

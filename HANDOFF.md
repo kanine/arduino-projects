@@ -69,11 +69,21 @@ Not implemented yet — revisit once the new `AGENTS.md` + skills workflow settl
 
 ---
 
+## Completed in Phase 5 (2026-12-27 — Toolchain Upgrade & Companion Uno Q Repo Alignment)
+
+- Upgraded all WSL2 `arduino-cli` cores to latest: `arduino:avr` (`1.8.7` → `1.8.8`), `arduino:zephyr` (`0.53.1` → `1.1.0`), and `esp32:esp32` (`3.3.7` → `4.0.0`).
+- Verified all 15 sketches in `arduino-projects` (`ESP32_dev/` + `Mega_2560/`) compile cleanly on the upgraded cores via `bash/check_all.sh` (`15 passed, 0 failed`).
+- Cross-linked `arduino-projects` and the companion Arduino Uno Q repo (`../uno1/arduinoq-projects`, `https://github.com/kanine/arduinoq-projects`) in both `README.md` files and `AGENTS.md`.
+- Modernized `arduinoq-projects` agent configuration to match this repo: consolidated `CLAUDE.md`, `GEMINI.md`, and `.github/copilot-instructions.md` into a single root `AGENTS.md`, and symlinked `.claude/skills -> ../.agents/skills`.
+
+---
+
 ## Next Session Focus
 
-1. **Arduino Uno Q (`UnoQ/`) Bringup, Update & Sketch Testing (Priority):**
-   - Attach the Uno Q board, update its board firmware / `arduino:zephyr` core (and Arduino App Lab if needed).
-   - Get its sketches compiled, uploaded, and tested working again, register the board in `docs/register.md`, and decide whether to wire `UnoQ/` (`arduino:zephyr`) into `bash/deploy.sh`, `bash/check_all.sh`, and `bash/new_sketch.sh`.
+1. **Arduino Uno Q (`uno1` / `../uno1/arduinoq-projects`) Bringup, Update & App Testing (Priority):**
+   - Finish App Lab board software/firmware + Docker image updates on `uno1` (started from `arduino:zephyr@0.53.1` → `0.90.0+`).
+   - Verify SSH access (`ssh uno1 arduino-app-cli app list`), confirm what is currently deployed (last known deploy on 2026-03-29: `timeofflightwebhook2`), and test/commit pending changes in `../uno1/arduinoq-projects`.
+   - Register `uno1` in `docs/register.md` (MAC/IP, hostname, App Lab / `arduino:zephyr` version, current deployed app).
 
 ## Deferred / Future Sessions
 

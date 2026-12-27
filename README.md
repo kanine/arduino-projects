@@ -6,6 +6,14 @@ A collection of self-contained Arduino sketches for **ESP32** and **Arduino Mega
 
 ---
 
+## Related Repository
+
+- **[arduinoq-projects](https://github.com/kanine/arduinoq-projects)** (local sibling repo: `../uno1/arduinoq-projects`): Companion repository for **Arduino Uno Q** dual-processor App Lab applications (STM32/Zephyr MCU sketches + Linux MPU Python services and web UIs, synced via `rsync` and `arduino-app-cli` over SSH to `uno1`).
+  - Use **this repo (`arduino-projects`)** for standalone MCU sketches on **ESP32 WROOM** and **Arduino Mega 2560** (`arduino-cli`, `bash/deploy.sh`, wireless OTA/USB).
+  - Use **`arduinoq-projects`** for Arduino Uno Q App Lab projects (both repos share ATN-IO v3 wiring documentation conventions and cross-pollinate designs such as `timeofflightwebhook2`).
+
+---
+
 ## What's in this repo
 
 ### ESP32
