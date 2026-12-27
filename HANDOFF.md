@@ -93,11 +93,21 @@ Not implemented yet — revisit once the new `AGENTS.md` + skills workflow settl
 
 ---
 
+## Completed in Phase 7 (2026-12-27 — 3D-Printed Box Dimensioner Core 2-Axis Rig CAD)
+
+- Provisioned the local zero-sudo open-source **Build123d (`0.12.0`) + OpenCASCADE (`7.9.3`)** CAD kernel via the CAD & Simulation plugin.
+- Designed, DFM-verified (`gemcad_check_step`, `process="fdm"`), visually inspected, and exported the core 2-axis metrology rig for the **Bambu Lab P1S (`256×256 mm` bed)** under `cad/boxmeasure_rig/` (`scripts/`, `step/`, `stl/`), and staged copies to `D:\MyFiles\MakerFiles\3D Printing\Keith\MeasureBox`:
+  - **Modular 90° L-Corner Datum Backstop** (`l_corner_datum_hub.stl`, `190×190×65 mm` + dovetail-keyed `datum_extension_wall_160mm.stl`, `169.8×30×65 mm`): `6 mm` walls with rear 45° gussets, `2.5 mm` inner apex corner relief, M4 baseboard holes, and 100% flat undersides for Boxsweden non-slip liner mat.
+  - **Adafruit `#3967` VL53L1X Sensor Pod** (`vl53l1x_sensor_pod.stl`, `68×46×56 mm`, pre-oriented **front-face-down** for support-free P1S printing — `0.27%` overhang): `Z = 28.0 mm` optical axis, inward-tapering `15×13 → 11×9 mm` optical window, vertical M2.5 bolt-through standoffs (`20.32 × 12.70 mm` pitch), 45°-ramped rear cable retention saddle, 100% flat underside, and 3-point M4 baseboard triangle (`(0, -20)` + `(±16.5, -44)` inside rear bay).
+  - **ESP32-WROOM Enclosure** (`esp32_enclosure_base.stl` + `esp32_enclosure_lid.stl`): `10 mm` under-board Dupont/header clearance, USB-C + rear 4-wire sensor cutouts, external M3 mounting ears, and `3.0 mm` ventilated M3 lid (`1.5 mm` web under counterbores).
+
+---
+
 ## Next Session Focus
 
-1. **Box Dimensioner — 3D-Printed Metrology Rig & Axis Z (`TOF400C`) Integration (Priority):**
-   - Use the **CAD and Simulation** plugin to design parametric 3D-printable housings and rigid mounts for the final Box Dimensioner rig (90° L-corner datum backstop, indexed Adafruit `#3967` / `TOF400C` sensor mounts at ~25–30 mm beam height, ESP32 enclosures, and overhead Z-axis arm) and export STLs for 3D printing.
-   - Once the `TOF400C-VL53L1X` arrives, wire it to a spare ESP32 (`VIN/GND/GPIO21/GPIO22`), flash `ESP32_dev/timeofflightwebhook2` with a unique `OTA_HOSTNAME` (e.g. `esp32-z`), assign it to **Axis Z** in `/boxmeasure`, and verify full 3D `W × D × H` + volume + 3-Box OLS calibration.
+1. **Box Dimensioner — P1S Test Print, Fit-Check & Axis Z (`TOF400C`) Integration (Priority):**
+   - Print the core 2-axis rig on the **Bambu Lab P1S** (`0.20 mm` layers, `3–4` walls, zero supports; flip `esp32_enclosure_lid.stl` 180°), fit-check Adafruit `#3967` + ESP32-WROOM + dovetail joint, add Boxsweden non-slip liner mat underneath, and run a 3-Box OLS calibration on the rigid rig.
+   - Once the `TOF400C-VL53L1X` arrives, design the overhead Z-axis arm/mount (matching `cad/boxmeasure_rig/`), wire `TOF400C` to a spare ESP32 (`VIN/GND/GPIO21/GPIO22`), flash `ESP32_dev/timeofflightwebhook2` with a unique `OTA_HOSTNAME` (e.g. `esp32-z`), assign it to **Axis Z** in `/boxmeasure`, and verify full 3D `W × D × H` + volume.
    - *(Small tooling follow-up)* Fix `bash/deploy.sh` OTA auto-discovery so `esp32-ota.local` is resolved before `arduino-cli board list` (preventing `uno1` from being picked as the first network port).
 2. **Modern Tooling Setup & Dev Environment Cookbook:**
    - Evaluate/install `mcp-arduino-server` and `wokwi-cli` (and write a reusable setup cookbook for other dev environments — see `docs/developer/agentic-embedded-tooling.md`).
