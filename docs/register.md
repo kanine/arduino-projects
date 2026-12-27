@@ -6,9 +6,10 @@ Tracks each physical microcontroller board by its unique hardware identifier (ES
 
 ## Registered Devices
 
-| Unique ID | Board / Chip | Environment | OTA Hostname | Last Seen IP | Active Sketch | Frontend URL | Status | Last Updated |
+| Unique ID | Board / Chip | Environment | OTA / SSH Hostname | Last Seen IP | Active Sketch / App | Frontend URL | Status | Last Updated |
 |---|---|---|---|---|---|---|---|---|
 | `1c:c3:ab:fa:ba:b8` | ESP32 WROOM (`ESP32-D0WD-V3` rev `v3.1`) | Home | `esp32-ota.local` | `192.168.1.20` (DHCP) | [`ESP32_dev/timeofflightwebhook2`](../ESP32_dev/timeofflightwebhook2/) | https://wsl-home.99821895.xyz/processcontrol/extrudermonitor | Active (verified) | 2026-12-26 |
+| `14:b5:cd:11:72:b3` | Arduino Uno Q (`QRB2210` MPU + `STM32U585` MCU, `arduino:zephyr:unoq`) | Home | `uno1` (SSH) | `192.168.1.241` (DHCP) | [`arduinoq-projects/copy-of-blink-led-with-ui`](../../uno1/arduinoq-projects/copy-of-blink-led-with-ui/) | http://192.168.1.241:7000 | Active (verified) | 2026-12-27 |
 
 ---
 
@@ -22,3 +23,12 @@ Tracks each physical microcontroller board by its unique hardware identifier (ES
 - **Frontend:** https://wsl-home.99821895.xyz/processcontrol/extrudermonitor
 - **Webhook endpoint:** `https://wsl-home.99821895.xyz/processcontrol/api/extruder`
 - **Notes:** Verified on 2026-12-26 via WSL2 `usbipd-win` USB flash, `pyserial` serial boot log, mDNS OTA auto-discovery, backend JSON batch logs, and live frontend UI.
+
+### `14:b5:cd:11:72:b3` — Arduino Uno Q (`uno1`)
+
+- **Hardware ID source:** Onboard Wi-Fi (`wlan0`, WCBN3536A) MAC address, confirmed via `ssh uno1 ip link`.
+- **Architecture:** Dual-processor — Qualcomm `QRB2210` Linux MPU + `STM32U585` Zephyr MCU (`arduino:zephyr:unoq`).
+- **Companion repo:** [`../uno1/arduinoq-projects`](../../uno1/arduinoq-projects/) (`https://github.com/kanine/arduinoq-projects`).
+- **Board software (as of 2026-12-27):** App Lab `0.13.0`, `arduino-app-cli` `0.15.0` (daemon `0.8.3`), `arduino-cli` `1.6.0`, `arduino:zephyr` `0.90.0`.
+- **Deploy workflow:** `./scripts/sync_to_uno1.sh <app>` + `ssh uno1 arduino-app-cli app restart "/home/arduino/ArduinoApps/<app>"`.
+- **Notes:** Updated on 2026-12-27 after ~9 months offline (2.0 GB free on root `/`, all 19 user apps preserved on `/home/arduino/ArduinoApps/`); end-to-end verified on `KPASUSWIFI` via SSH `arduino-app-cli` compile/SWD flash + live Web UI toggle on `http://192.168.1.241:7000`.

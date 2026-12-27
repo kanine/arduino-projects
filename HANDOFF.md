@@ -69,21 +69,22 @@ Not implemented yet — revisit once the new `AGENTS.md` + skills workflow settl
 
 ---
 
-## Completed in Phase 5 (2026-12-27 — Toolchain Upgrade & Companion Uno Q Repo Alignment)
+## Completed in Phase 5 (2026-12-27 — Toolchain Upgrade, Companion Uno Q Repo Alignment & `uno1` Bringup)
 
 - Upgraded all WSL2 `arduino-cli` cores to latest: `arduino:avr` (`1.8.7` → `1.8.8`), `arduino:zephyr` (`0.53.1` → `1.1.0`), and `esp32:esp32` (`3.3.7` → `4.0.0`).
 - Verified all 15 sketches in `arduino-projects` (`ESP32_dev/` + `Mega_2560/`) compile cleanly on the upgraded cores via `bash/check_all.sh` (`15 passed, 0 failed`).
 - Cross-linked `arduino-projects` and the companion Arduino Uno Q repo (`../uno1/arduinoq-projects`, `https://github.com/kanine/arduinoq-projects`) in both `README.md` files and `AGENTS.md`.
 - Modernized `arduinoq-projects` agent configuration to match this repo: consolidated `CLAUDE.md`, `GEMINI.md`, and `.github/copilot-instructions.md` into a single root `AGENTS.md`, and symlinked `.claude/skills -> ../.agents/skills`.
+- Completed Arduino App Lab (`0.13.0`) + `uno1` board update (`arduino-app-cli` `0.15.0`, `arduino-cli` `1.6.0`, `arduino:zephyr` `0.90.0`, fresh `0.14.1` App Bricks Docker images; 2.0 GB free on `/`).
+- Registered `uno1` (`14:b5:cd:11:72:b3`, `192.168.1.241`, `KPASUSWIFI`) in `docs/register.md` and verified full end-to-end operation with `copy-of-blink-led-with-ui` (SSH `arduino-app-cli` compile + OpenOCD SWD flash + Docker container + live browser UI LED toggle at `http://192.168.1.241:7000`).
 
 ---
 
 ## Next Session Focus
 
-1. **Arduino Uno Q (`uno1` / `../uno1/arduinoq-projects`) Bringup, Update & App Testing (Priority):**
-   - Finish App Lab board software/firmware + Docker image updates on `uno1` (started from `arduino:zephyr@0.53.1` → `0.90.0+`).
-   - Verify SSH access (`ssh uno1 arduino-app-cli app list`), confirm what is currently deployed (last known deploy on 2026-03-29: `timeofflightwebhook2`), and test/commit pending changes in `../uno1/arduinoq-projects`.
-   - Register `uno1` in `docs/register.md` (MAC/IP, hostname, App Lab / `arduino:zephyr` version, current deployed app).
+1. **Arduino Uno Q (`uno1`) Time-of-Flight Sensor App (`../uno1/arduinoq-projects/timeofflightwebhook2`) (Priority):**
+   - Get the Uno Q VL53L1X Time-of-Flight sensor sketch + Python Bridge app working on the updated `arduino:zephyr@0.90.0` stack (checking the `Arduino_RouterBridge` >0.54.1 platform migration, I2C `Wire1` Qwiic/header wiring, webhook delivery, and LED feedback).
+   - Sync, restart, and verify end-to-end on `uno1`, then commit any updates in `arduinoq-projects` and update `docs/register.md`.
 
 ## Deferred / Future Sessions
 
